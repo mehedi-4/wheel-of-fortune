@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.local
+*.log
+.DS_Store
+
+# Impeccable scratch review captures, mocks, and question state
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/

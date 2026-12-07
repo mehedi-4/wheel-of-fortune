@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T19:05:20Z",
+  "title": "Design System: SpeakCircle \u2014 Nordic Civic Forum",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Baltic Teal",
+        "canonical": "oklch(49.8% 0.089 177.3)",
+        "tonalRamp": [
+          "oklch(18% 0.051 177.3)",
+          "oklch(29% 0.062 177.3)",
+          "oklch(40% 0.074 177.3)",
+          "oklch(51% 0.085 177.3)",
+          "oklch(62% 0.082 177.3)",
+          "oklch(74% 0.070 177.3)",
+          "oklch(85% 0.058 177.3)",
+          "oklch(95% 0.048 177.3)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Deep Baltic Teal",
+        "canonical": "oklch(42.6% 0.076 177.2)",
+        "tonalRamp": [
+          "oklch(18% 0.044 177.2)",
+          "oklch(29% 0.053 177.2)",
+          "oklch(40% 0.063 177.2)",
+          "oklch(51% 0.072 177.2)",
+          "oklch(62% 0.070 177.2)",
+          "oklch(74% 0.059 177.2)",
+          "oklch(85% 0.050 177.2)",
+          "oklch(95% 0.041 177.2)"
+        ]
+      },
+      "primary-soft": {
+        "role": "primary",
+        "displayName": "Seafoam Wash",
+        "canonical": "oklch(92.4% 0.023 175.9)",
+        "tonalRamp": [
+          "oklch(18% 0.013 175.9)",
+          "oklch(29% 0.016 175.9)",
+          "oklch(40% 0.019 175.9)",
+          "oklch(51% 0.022 175.9)",
+          "oklch(62% 0.021 175.9)",
+          "oklch(74% 0.018 175.9)",
+          "oklch(85% 0.015 175.9)",
+          "oklch(95% 0.012 175.9)"
+        ]
+      },
+      "primary-badge-ink": {
+        "role": "primary",
+        "displayName": "Deep Pine Ink",
+        "canonical": "oklch(40.0% 0.071 177.1)",
+        "tonalRamp": [
+          "oklch(18% 0.041 177.1)",
+          "oklch(29% 0.050 177.1)",
+          "oklch(40% 0.059 177.1)",
+          "oklch(51% 0.068 177.1)",
+          "oklch(62% 0.065 177.1)",
+          "oklch(74% 0.056 177.1)",
+          "oklch(85% 0.047 177.1)",
+          "oklch(95% 0.038 177.1)"
+        ]
+      },
+      "claimed-surface": {
+        "role": "primary",
+        "displayName": "Fjord Sage Tint",
+        "canonical": "oklch(93.2% 0.015 171.0)",
+        "tonalRamp": [
+          "oklch(18% 0.009 171.0)",
+          "oklch(29% 0.011 171.0)",
+          "oklch(40% 0.013 171.0)",
+          "oklch(51% 0.015 171.0)",
+          "oklch(62% 0.014 171.0)",
+          "oklch(74% 0.012 171.0)",
+          "oklch(85% 0.010 171.0)",
+          "oklch(95% 0.008 171.0)"
+        ]
+      },
+      "ochre-bright": {
+        "role": "secondary",
+        "displayName": "Warm Signal Ochre",
+        "canonical": "oklch(79.5% 0.130 76.5)",
+        "tonalRamp": [
+          "oklch(18% 0.075 76.5)",
+          "oklch(29% 0.091 76.5)",
+          "oklch(40% 0.107 76.5)",
+          "oklch(51% 0.124 76.5)",
+          "oklch(62% 0.119 76.5)",
+          "oklch(74% 0.101 76.5)",
+          "oklch(85% 0.085 76.5)",
+          "oklch(95% 0.070 76.5)"
+        ]
+      },
+      "ochre-deep": {
+        "role": "secondary",
+        "displayName": "Burnished Ochre",
+        "canonical": "oklch(53.4% 0.118 62.7)",
+        "tonalRamp": [
+          "oklch(18% 0.068 62.7)",
+          "oklch(29% 0.083 62.7)",
+          "oklch(40% 0.098 62.7)",
+          "oklch(51% 0.113 62.7)",
+          "oklch(62% 0.108 62.7)",
+          "oklch(74% 0.092 62.7)",
+          "oklch(85% 0.077 62.7)",
+          "oklch(95% 0.064 62.7)"
+        ]
+      },
+      "ochre-dial": {
+        "role": "secondary",
+        "displayName": "Brass Calibration Ochre",
+        "canonical": "oklch(64.9% 0.139 64.5)",
+        "tonalRamp": [
+          "oklch(18% 0.080 64.5)",
+          "oklch(29% 0.097 64.5)",
+          "oklch(40% 0.115 64.5)",
+          "oklch(51% 0.133 64.5)",
+          "oklch(62% 0.128 64.5)",
+          "oklch(74% 0.109 64.5)",
+          "oklch(85% 0.091 64.5)",
+          "oklch(95% 0.075 64.5)"
+        ]
+      },
+      "ochre-dial-ink": {
+        "role": "secondary",
+        "displayName": "Abyssal Fjord Ink",
+        "canonical": "oklch(24.1% 0.039 247.0)",
+        "tonalRamp": [
+          "oklch(18% 0.022 247.0)",
+          "oklch(29% 0.027 247.0)",
+          "oklch(40% 0.032 247.0)",
+          "oklch(51% 0.037 247.0)",
+          "oklch(62% 0.036 247.0)",
+          "oklch(74% 0.031 247.0)",
+          "oklch(85% 0.026 247.0)",
+          "oklch(95% 0.021 247.0)"
+        ]
+      },
+      "glacier": {
+        "role": "tertiary",
+        "displayName": "Muted Glacier Slate",
+        "canonical": "oklch(54.5% 0.079 247.8)",
+        "tonalRamp": [
+          "oklch(18% 0.045 247.8)",
+          "oklch(29% 0.055 247.8)",
+          "oklch(40% 0.065 247.8)",
+          "oklch(51% 0.075 247.8)",
+          "oklch(62% 0.073 247.8)",
+          "oklch(74% 0.062 247.8)",
+          "oklch(85% 0.052 247.8)",
+          "oklch(95% 0.043 247.8)"
+        ]
+      },
+      "wheel-navy": {
+        "role": "tertiary",
+        "displayName": "Mid Fjord Navy",
+        "canonical": "oklch(37.2% 0.078 251.2)",
+        "tonalRamp": [
+          "oklch(18% 0.045 251.2)",
+          "oklch(29% 0.055 251.2)",
+          "oklch(40% 0.065 251.2)",
+          "oklch(51% 0.075 251.2)",
+          "oklch(62% 0.072 251.2)",
+          "oklch(74% 0.061 251.2)",
+          "oklch(85% 0.051 251.2)",
+          "oklch(95% 0.042 251.2)"
+        ]
+      },
+      "clock-warning": {
+        "role": "tertiary",
+        "displayName": "Amber Slate",
+        "canonical": "oklch(29.6% 0.052 71.0)",
+        "tonalRamp": [
+          "oklch(18% 0.030 71.0)",
+          "oklch(29% 0.036 71.0)",
+          "oklch(40% 0.043 71.0)",
+          "oklch(51% 0.049 71.0)",
+          "oklch(62% 0.048 71.0)",
+          "oklch(74% 0.040 71.0)",
+          "oklch(85% 0.034 71.0)",
+          "oklch(95% 0.028 71.0)"
+        ]
+      },
+      "clock-finished": {
+        "role": "tertiary",
+        "displayName": "Spruce Deep",
+        "canonical": "oklch(36.9% 0.061 178.8)",
+        "tonalRamp": [
+          "oklch(18% 0.035 178.8)",
+          "oklch(29% 0.043 178.8)",
+          "oklch(40% 0.051 178.8)",
+          "oklch(51% 0.059 178.8)",
+          "oklch(62% 0.056 178.8)",
+          "oklch(74% 0.048 178.8)",
+          "oklch(85% 0.040 178.8)",
+          "oklch(95% 0.033 178.8)"
+        ]
+      },
+      "mint-complete": {
+        "role": "tertiary",
+        "displayName": "Mint Pulse",
+        "canonical": "oklch(77.3% 0.153 163.2)",
+        "tonalRamp": [
+          "oklch(18% 0.088 163.2)",
+          "oklch(29% 0.108 163.2)",
+          "oklch(40% 0.127 163.2)",
+          "oklch(51% 0.146 163.2)",
+          "oklch(62% 0.141 163.2)",
+          "oklch(74% 0.120 163.2)",
+          "oklch(85% 0.101 163.2)",
+          "oklch(95% 0.083 163.2)"
+        ]
+      },
+      "fjord-shell": {
+        "role": "neutral",
+        "displayName": "Deep Fjord Navy",
+        "canonical": "oklch(27.3% 0.047 247.8)",
+        "tonalRamp": [
+          "oklch(18% 0.027 247.8)",
+          "oklch(29% 0.033 247.8)",
+          "oklch(40% 0.039 247.8)",
+          "oklch(51% 0.045 247.8)",
+          "oklch(62% 0.043 247.8)",
+          "oklch(74% 0.037 247.8)",
+          "oklch(85% 0.031 247.8)",
+          "oklch(95% 0.025 247.8)"
+        ]
+      },
+      "fjord-elevated": {
+        "role": "neutral",
+        "displayName": "Elevated Fjord Slate",
+        "canonical": "oklch(33.8% 0.058 246.7)",
+        "tonalRamp": [
+          "oklch(18% 0.034 246.7)",
+          "oklch(29% 0.041 246.7)",
+          "oklch(40% 0.048 246.7)",
+          "oklch(51% 0.056 246.7)",
+          "oklch(62% 0.054 246.7)",
+          "oklch(74% 0.046 246.7)",
+          "oklch(85% 0.038 246.7)",
+          "oklch(95% 0.032 246.7)"
+        ]
+      },
+      "cool-plaster": {
+        "role": "neutral",
+        "displayName": "Scandinavian Cool Plaster",
+        "canonical": "oklch(96.6% 0.005 258.3)",
+        "tonalRamp": [
+          "oklch(18% 0.003 258.3)",
+          "oklch(29% 0.003 258.3)",
+          "oklch(40% 0.004 258.3)",
+          "oklch(51% 0.004 258.3)",
+          "oklch(62% 0.004 258.3)",
+          "oklch(74% 0.004 258.3)",
+          "oklch(85% 0.003 258.3)",
+          "oklch(95% 0.002 258.3)"
+        ]
+      },
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Pure Paper White",
+        "canonical": "oklch(100.0% 0.000 0)",
+        "tonalRamp": [
+          "oklch(18% 0.000 0)",
+          "oklch(29% 0.000 0)",
+          "oklch(40% 0.000 0)",
+          "oklch(51% 0.000 0)",
+          "oklch(62% 0.000 0)",
+          "oklch(74% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "recessed-tray": {
+        "role": "neutral",
+        "displayName": "Recessed Plaster Tray",
+        "canonical": "oklch(94.1% 0.010 252.8)",
+        "tonalRamp": [
+          "oklch(18% 0.006 252.8)",
+          "oklch(29% 0.007 252.8)",
+          "oklch(40% 0.008 252.8)",
+          "oklch(51% 0.009 252.8)",
+          "oklch(62% 0.009 252.8)",
+          "oklch(74% 0.008 252.8)",
+          "oklch(85% 0.006 252.8)",
+          "oklch(95% 0.005 252.8)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Slate Harbor Ink",
+        "canonical": "oklch(42.6% 0.044 247.7)",
+        "tonalRamp": [
+          "oklch(18% 0.025 247.7)",
+          "oklch(29% 0.031 247.7)",
+          "oklch(40% 0.037 247.7)",
+          "oklch(51% 0.042 247.7)",
+          "oklch(62% 0.041 247.7)",
+          "oklch(74% 0.035 247.7)",
+          "oklch(85% 0.029 247.7)",
+          "oklch(95% 0.024 247.7)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Nordic Mist Ink",
+        "canonical": "oklch(50.0% 0.042 246.2)",
+        "tonalRamp": [
+          "oklch(18% 0.024 246.2)",
+          "oklch(29% 0.029 246.2)",
+          "oklch(40% 0.034 246.2)",
+          "oklch(51% 0.040 246.2)",
+          "oklch(62% 0.038 246.2)",
+          "oklch(74% 0.032 246.2)",
+          "oklch(85% 0.027 246.2)",
+          "oklch(95% 0.022 246.2)"
+        ]
+      },
+      "ink-on-shell-muted": {
+        "role": "neutral",
+        "displayName": "Frost Mist Ink",
+        "canonical": "oklch(81.9% 0.029 246.5)",
+        "tonalRamp": [
+          "oklch(18% 0.017 246.5)",
+          "oklch(29% 0.020 246.5)",
+          "oklch(40% 0.024 246.5)",
+          "oklch(51% 0.028 246.5)",
+          "oklch(62% 0.027 246.5)",
+          "oklch(74% 0.023 246.5)",
+          "oklch(85% 0.019 246.5)",
+          "oklch(95% 0.016 246.5)"
+        ]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Cool Hairline",
+        "canonical": "oklch(89.1% 0.017 250.9)",
+        "tonalRamp": [
+          "oklch(18% 0.010 250.9)",
+          "oklch(29% 0.012 250.9)",
+          "oklch(40% 0.014 250.9)",
+          "oklch(51% 0.016 250.9)",
+          "oklch(62% 0.015 250.9)",
+          "oklch(74% 0.013 250.9)",
+          "oklch(85% 0.011 250.9)",
+          "oklch(95% 0.009 250.9)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Drafting Border",
+        "canonical": "oklch(81.4% 0.026 250.0)",
+        "tonalRamp": [
+          "oklch(18% 0.015 250.0)",
+          "oklch(29% 0.018 250.0)",
+          "oklch(40% 0.022 250.0)",
+          "oklch(51% 0.025 250.0)",
+          "oklch(62% 0.024 250.0)",
+          "oklch(74% 0.020 250.0)",
+          "oklch(85% 0.017 250.0)",
+          "oklch(95% 0.014 250.0)"
+        ]
+      },
+      "wheel-claimed-fill": {
+        "role": "neutral",
+        "displayName": "Muted Pewter",
+        "canonical": "oklch(87.6% 0.015 251.2)",
+        "tonalRamp": [
+          "oklch(18% 0.009 251.2)",
+          "oklch(29% 0.011 251.2)",
+          "oklch(40% 0.013 251.2)",
+          "oklch(51% 0.014 251.2)",
+          "oklch(62% 0.014 251.2)",
+          "oklch(74% 0.012 251.2)",
+          "oklch(85% 0.010 251.2)",
+          "oklch(95% 0.008 251.2)"
+        ]
+      },
+      "wheel-claimed-ink": {
+        "role": "neutral",
+        "displayName": "Pewter Slate",
+        "canonical": "oklch(47.3% 0.043 248.7)",
+        "tonalRamp": [
+          "oklch(18% 0.025 248.7)",
+          "oklch(29% 0.030 248.7)",
+          "oklch(40% 0.035 248.7)",
+          "oklch(51% 0.041 248.7)",
+          "oklch(62% 0.039 248.7)",
+          "oklch(74% 0.033 248.7)",
+          "oklch(85% 0.028 248.7)",
+          "oklch(95% 0.023 248.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Across-the-room Prep (clamp(3.75rem, 7vw, 5.75rem)) and Stage (clamp(3.25rem, 5.5vw, 4.75rem)) tabular countdown readouts."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings across Wheel Draw, Assignments, Stage Time, and Topics Drawer; scales to 2.05rem for active stage speaker titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Topic headers, speaker names on cards, and top-bar SpeakCircle brand wordmark."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "IELTS and scholarship discussion prompts, roommate turn guidance, and panel subtitles."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Category tags, turn status chips, navigation tabs, pool counters, and dial button metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 12px 32px -8px rgba(19, 41, 61, 0.16)",
+        "purpose": "Slide-over Topics Drawer sheet overlaying the main workspace (--shadow-float)."
+      },
+      {
+        "name": "hub",
+        "value": "0 6px 18px rgba(19, 41, 61, 0.24)",
+        "purpose": "Raises the circular center SPIN hub button physically above the 20-slice SVG dial."
+      },
+      {
+        "name": "corner-cta",
+        "value": "0 4px 12px rgba(13, 115, 98, 0.24)",
+        "purpose": "Anchors the enabled bottom-right Next progression button; drops to none when disabled."
+      },
+      {
+        "name": "pointer",
+        "value": "drop-shadow(0 4px 6px rgba(19, 41, 61, 0.25))",
+        "purpose": "Filter shadow beneath the 12 o'clock brass wheel pointer arm."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Exponential deceleration for phase reveals (240ms), card staggers (260ms, 50ms delay step), pointer tick recoil (95ms), and button press scale (140ms-150ms) (--ease-out)."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Slide-over Topics Drawer sheet translation (280ms) (--ease-drawer)."
+      },
+      {
+        "name": "wheel-deceleration",
+        "value": "easeOutQuint 1 - (1 - t)^5 (4300ms / 650ms reduced-motion)",
+        "purpose": "Six-to-seven-turn physics deceleration across 20 slices with 75ms pointer recoil and Web Audio ticks on 18-degree boundaries."
+      },
+      {
+        "name": "progress-track",
+        "value": "250ms linear",
+        "purpose": "Smooth horizontal scaleX() progression across Prep and Stage countdown bars."
+      },
+      {
+        "name": "reduced-motion-fade",
+        "value": "fadeOnly 180ms ease",
+        "purpose": "Replaces translate/scale entrances under prefers-reduced-motion: reduce and shortens drawer/pointer transitions to 120ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-split",
+        "value": "1080px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Baltic teal primary CTA for spinning the wheel and controlling timers.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/></svg><span>Spin for Arif</span></button>",
+      "css": ".ds-btn-primary { font-family: var(--font-sans, 'Albert Sans', sans-serif); display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border: none; border-radius: var(--radius-md, 12px); background-color: var(--accent-teal, #0d7362); color: #ffffff; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background-color 150ms ease, transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-btn-primary:hover { background-color: var(--accent-teal-hover, #095c4e); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent-teal, #0d7362); outline-offset: 2px; }"
+    },
+    {
+      "name": "Corner Next Action",
+      "kind": "button",
+      "refersTo": "button-next-corner",
+      "description": "Anchored bottom-right phase progression button with disabled cool-hairline fallback.",
+      "html": "<div class=\"ds-corner-pair\"><button type=\"button\" class=\"ds-next-corner-btn\"><span>Next: Start 20:00 Prep</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button><button type=\"button\" class=\"ds-next-corner-btn\" disabled><span>4 spins left</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-corner-pair { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .ds-next-corner-btn { font-family: var(--font-sans, 'Albert Sans', sans-serif); display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border: none; border-radius: var(--radius-md, 12px); background-color: var(--accent-teal, #0d7362); color: #ffffff; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(13, 115, 98, 0.24); transition: background-color 150ms ease, transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-next-corner-btn:hover:not(:disabled) { background-color: var(--accent-teal-hover, #095c4e); } .ds-next-corner-btn:active:not(:disabled) { transform: scale(0.97); } .ds-next-corner-btn:focus-visible { outline: 2px solid var(--accent-teal, #0d7362); outline-offset: 2px; } .ds-next-corner-btn:disabled { cursor: not-allowed; background-color: var(--border-subtle, #d3dce6); color: var(--ink-secondary, #3b5166); box-shadow: none; }"
+    },
+    {
+      "name": "Shell Phase Navigation",
+      "kind": "nav",
+      "refersTo": "phase-tab-active",
+      "description": "Four-step phase switcher seated inside the elevated fjord-slate top bar track.",
+      "html": "<div class=\"ds-shell-bar\"><nav class=\"ds-phase-nav\" aria-label=\"Practice phases\"><button type=\"button\" class=\"ds-phase-step ds-is-complete\">Wheel Draw</button><button type=\"button\" class=\"ds-phase-step ds-is-active\">Assignments</button><button type=\"button\" class=\"ds-phase-step\">20:00 Prep</button><button type=\"button\" class=\"ds-phase-step\" disabled>Stage Time</button></nav></div>",
+      "css": ".ds-shell-bar { background-color: var(--bg-shell, #13293d); padding: 12px 16px; border-radius: var(--radius-md, 12px); display: inline-flex; } .ds-phase-nav { font-family: var(--font-sans, 'Albert Sans', sans-serif); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background-color: var(--bg-shell-elevated, #1c3a54); padding: 4px; border-radius: var(--radius-md, 12px); } .ds-phase-step { padding: 8px 14px; border: none; border-radius: var(--radius-sm, 8px); background: transparent; font-size: 0.875rem; font-weight: 600; color: var(--ink-on-shell-muted, #b5c6d6); cursor: pointer; transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-phase-step.ds-is-complete { color: var(--ink-on-shell, #f2f4f7); } .ds-phase-step.ds-is-active { background-color: var(--accent-teal, #0d7362); color: #ffffff; } .ds-phase-step:not(:disabled):not(.ds-is-active):hover { background-color: rgba(255, 255, 255, 0.08); color: #ffffff; } .ds-phase-step:active:not(:disabled) { transform: scale(0.97); } .ds-phase-step:disabled { opacity: 0.52; cursor: not-allowed; } .ds-phase-step:focus-visible { outline: 2px solid var(--accent-teal, #0d7362); outline-offset: 2px; }"
+    },
+    {
+      "name": "Shell Utility & Confirm Actions",
+      "kind": "button",
+      "refersTo": "button-shell",
+      "description": "Header utility buttons on dark fjord navy with burnished-ochre confirmation state.",
+      "html": "<div class=\"ds-shell-actions\"><button type=\"button\" class=\"ds-shell-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/></svg><span>Draw New 20</span></button><button type=\"button\" class=\"ds-shell-btn ds-is-confirm\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/></svg><span>Confirm Draw New 20?</span></button><button type=\"button\" class=\"ds-shell-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/></svg><span>Sound On</span></button></div>",
+      "css": ".ds-shell-actions { font-family: var(--font-sans, 'Albert Sans', sans-serif); background-color: var(--bg-shell, #13293d); padding: 12px 16px; border-radius: var(--radius-md, 12px); display: flex; flex-wrap: wrap; gap: 10px; } .ds-shell-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: none; border-radius: var(--radius-sm, 8px); background-color: var(--bg-shell-elevated, #1c3a54); color: var(--ink-on-shell, #f2f4f7); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-shell-btn:hover { background-color: #254b6b; } .ds-shell-btn.ds-is-confirm { background-color: var(--accent-ochre, #9c5b0c); color: #ffffff; } .ds-shell-btn.ds-is-confirm:hover { background-color: #9e5908; } .ds-shell-btn:active { transform: scale(0.97); } .ds-shell-btn:focus-visible { outline: 2px solid var(--accent-teal, #0d7362); outline-offset: 2px; }"
+    },
+    {
+      "name": "Whole-Cell Roommate Turn Cards",
+      "kind": "card",
+      "refersTo": "card-surface-active",
+      "description": "Unbordered roster cards flipping full background across active, claimed, and queued turns.",
+      "html": "<div class=\"ds-roster-stack\"><article class=\"ds-roommate-card ds-is-active\"><div class=\"ds-roommate-badge\">1</div><div class=\"ds-roommate-body\"><button type=\"button\" class=\"ds-name-trigger\"><span class=\"ds-name-display\">Arif</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-name-pencil\" aria-hidden=\"true\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/></svg></button><p class=\"ds-roommate-topic\">Your turn on the wheel \u2014 click Spin</p></div><span class=\"ds-status-chip\">Up Next</span></article><article class=\"ds-roommate-card ds-is-claimed\"><div class=\"ds-roommate-badge\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></div><div class=\"ds-roommate-body\"><button type=\"button\" class=\"ds-name-trigger\"><span class=\"ds-name-display\">Mehedi</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-name-pencil\" aria-hidden=\"true\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/></svg></button><p class=\"ds-roommate-topic\"><strong class=\"ds-topic-title\">Personal vs Policy Act \u00b7 Environment</strong>Compare civic urgency with industrial reform.</p></div><span class=\"ds-status-chip\">Assigned</span></article></div>",
+      "css": ".ds-roster-stack { font-family: var(--font-sans, 'Albert Sans', sans-serif); display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 460px; } .ds-roommate-card { background-color: var(--bg-surface, #ffffff); color: var(--ink-primary, #13293d); border-radius: var(--radius-md, 12px); padding: 18px 20px; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 16px; align-items: center; transition: background-color 220ms ease, color 220ms ease; } .ds-roommate-card.ds-is-active { background-color: var(--bg-shell, #13293d); color: var(--ink-on-shell, #f2f4f7); } .ds-roommate-card.ds-is-claimed { background-color: var(--bg-claimed, #dfece7); } .ds-roommate-badge { width: 46px; height: 46px; border-radius: var(--radius-sm, 8px); background-color: var(--accent-teal, #0d7362); color: #ffffff; display: grid; place-items: center; font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-roommate-body { min-width: 0; } .ds-name-trigger { font-family: inherit; display: inline-flex; align-items: center; gap: 8px; padding: 2px 6px 2px 0; border: none; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; text-align: left; } .ds-name-trigger:focus-visible { outline: 2px solid var(--accent-teal, #0d7362); outline-offset: 2px; } .ds-name-pencil { opacity: 0.55; transition: opacity 150ms ease; } .ds-name-trigger:hover .ds-name-pencil { opacity: 1; } .ds-name-display { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.01em; } .ds-roommate-topic { margin: 5px 0 0; font-size: 0.92rem; line-height: 1.4; color: var(--ink-secondary, #3b5166); } .ds-roommate-card.ds-is-active .ds-roommate-topic { color: var(--ink-on-shell-muted, #b5c6d6); } .ds-topic-title { display: block; color: var(--ink-primary, #13293d); font-weight: 700; margin-bottom: 2px; } .ds-status-chip { padding: 6px 12px; border-radius: var(--radius-sm, 8px); font-size: 0.78rem; font-weight: 700; white-space: nowrap; } .ds-roommate-card.ds-is-active .ds-status-chip { background-color: var(--accent-ochre-bright, #ebb052); color: #13293d; } .ds-roommate-card.ds-is-claimed .ds-status-chip { background-color: var(--accent-teal, #0d7362); color: #ffffff; }"
+    },
+    {
+      "name": "Inline Name Field",
+      "kind": "input",
+      "refersTo": "input-name",
+      "description": "Direct inline roommate name editor with drafting border and Baltic teal focus ring.",
+      "html": "<div class=\"ds-input-wrap\"><input type=\"text\" class=\"ds-name-input\" value=\"Nadia\" aria-label=\"Roommate 4 name\"/><button type=\"button\" class=\"ds-icon-edit\" aria-label=\"Confirm name\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/></svg></button></div>",
+      "css": ".ds-input-wrap { font-family: var(--font-sans, 'Albert Sans', sans-serif); display: inline-flex; align-items: center; gap: 8px; background: var(--bg-surface, #ffffff); padding: 10px 14px; border-radius: var(--radius-md, 12px); } .ds-name-input { width: 100%; max-width: 240px; padding: 5px 10px; border-radius: var(--radius-sm, 8px); border: 1px solid var(--border-strong, #b6c4d3); background-color: var(--bg-ground, #f2f4f7); color: var(--ink-primary, #13293d); caret-color: var(--accent-teal, #0d7362); font-family: inherit; font-size: 1.05rem; font-weight: 700; transition: border-color 150ms ease, background-color 150ms ease; } .ds-name-input:focus-visible { outline: 2px solid var(--accent-teal, #0d7362); outline-offset: 2px; } .ds-icon-edit { padding: 6px; border: none; border-radius: 6px; background: transparent; color: var(--ink-primary, #13293d); opacity: 0.72; cursor: pointer; display: inline-flex; transition: opacity 150ms ease, background-color 150ms ease; } .ds-icon-edit:hover { opacity: 1; background-color: rgba(19, 41, 61, 0.08); } .ds-icon-edit:focus-visible { outline: 2px solid var(--accent-teal, #0d7362); outline-offset: 2px; }"
+    },
+    {
+      "name": "Category & Pool Chips",
+      "kind": "chip",
+      "refersTo": "chip-category",
+      "description": "Seafoam category tags, fjord-navy winner badges, and tabular round counters.",
+      "html": "<div class=\"ds-chip-row\"><span class=\"ds-category-badge\">IELTS Storytelling</span><span class=\"ds-winner-badge\">Arif</span><span class=\"ds-pool-pill\">20 / 20 left</span></div>",
+      "css": ".ds-chip-row { font-family: var(--font-sans, 'Albert Sans', sans-serif); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .ds-category-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; background-color: var(--accent-teal-soft, #d7ebe5); color: #085447; font-size: 0.75rem; font-weight: 700; } .ds-winner-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; background-color: var(--bg-shell, #13293d); color: #ffffff; font-size: 0.75rem; font-weight: 700; } .ds-pool-pill { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: var(--radius-sm, 8px); background-color: var(--bg-shell, #13293d); color: var(--ink-on-shell, #f2f4f7); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Precision Calibration Dial & Hub",
+      "kind": "custom",
+      "refersTo": "wheel-hub-button",
+      "description": "20-slice calibrated SVG wheel inside a recessed tray with 12 o'clock brass pointer and interactive center SPIN hub.",
+      "html": "<div class=\"ds-wheel-tray\"><div class=\"ds-wheel-stage\"><svg class=\"ds-pointer-svg\" width=\"32\" height=\"40\" viewBox=\"0 0 44 54\" aria-hidden=\"true\"><circle cx=\"22\" cy=\"12\" r=\"10\" fill=\"#13293D\"/><path d=\"M 12 14 L 32 14 L 22 48 Z\" fill=\"#C87A19\" stroke=\"#13293D\" stroke-width=\"2.5\"/><circle cx=\"22\" cy=\"12\" r=\"4\" fill=\"#F2F4F7\"/></svg><svg viewBox=\"0 0 260 260\" width=\"220\" height=\"220\" class=\"ds-wheel-svg\" aria-hidden=\"true\"><circle cx=\"130\" cy=\"130\" r=\"126\" fill=\"#13293D\"/><line x1=\"130.0\" y1=\"14.0\" x2=\"130.0\" y2=\"7.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"142.4\" y1=\"11.7\" x2=\"142.9\" y2=\"7.7\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"154.7\" y1=\"13.6\" x2=\"155.6\" y2=\"9.7\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"165.8\" y1=\"19.7\" x2=\"168.0\" y2=\"13.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"178.4\" y1=\"21.3\" x2=\"180.0\" y2=\"17.6\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"189.5\" y1=\"26.9\" x2=\"191.5\" y2=\"23.5\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"198.2\" y1=\"36.2\" x2=\"202.3\" y2=\"30.5\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"209.6\" y1=\"41.6\" x2=\"212.3\" y2=\"38.6\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"218.4\" y1=\"50.4\" x2=\"221.4\" y2=\"47.7\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"223.8\" y1=\"61.8\" x2=\"229.5\" y2=\"57.7\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"233.1\" y1=\"70.5\" x2=\"236.5\" y2=\"68.5\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"238.7\" y1=\"81.6\" x2=\"242.4\" y2=\"80.0\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"240.3\" y1=\"94.2\" x2=\"247.0\" y2=\"92.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"246.4\" y1=\"105.3\" x2=\"250.3\" y2=\"104.4\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"248.3\" y1=\"117.6\" x2=\"252.3\" y2=\"117.1\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"246.0\" y1=\"130.0\" x2=\"253.0\" y2=\"130.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"248.3\" y1=\"142.4\" x2=\"252.3\" y2=\"142.9\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"246.4\" y1=\"154.7\" x2=\"250.3\" y2=\"155.6\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"240.3\" y1=\"165.8\" x2=\"247.0\" y2=\"168.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"238.7\" y1=\"178.4\" x2=\"242.4\" y2=\"180.0\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"233.1\" y1=\"189.5\" x2=\"236.5\" y2=\"191.5\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"223.8\" y1=\"198.2\" x2=\"229.5\" y2=\"202.3\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"218.4\" y1=\"209.6\" x2=\"221.4\" y2=\"212.3\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"209.6\" y1=\"218.4\" x2=\"212.3\" y2=\"221.4\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"198.2\" y1=\"223.8\" x2=\"202.3\" y2=\"229.5\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"189.5\" y1=\"233.1\" x2=\"191.5\" y2=\"236.5\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"178.4\" y1=\"238.7\" x2=\"180.0\" y2=\"242.4\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"165.8\" y1=\"240.3\" x2=\"168.0\" y2=\"247.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"154.7\" y1=\"246.4\" x2=\"155.6\" y2=\"250.3\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"142.4\" y1=\"248.3\" x2=\"142.9\" y2=\"252.3\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"130.0\" y1=\"246.0\" x2=\"130.0\" y2=\"253.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"117.6\" y1=\"248.3\" x2=\"117.1\" y2=\"252.3\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"105.3\" y1=\"246.4\" x2=\"104.4\" y2=\"250.3\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"94.2\" y1=\"240.3\" x2=\"92.0\" y2=\"247.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"81.6\" y1=\"238.7\" x2=\"80.0\" y2=\"242.4\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"70.5\" y1=\"233.1\" x2=\"68.5\" y2=\"236.5\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"61.8\" y1=\"223.8\" x2=\"57.7\" y2=\"229.5\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"50.4\" y1=\"218.4\" x2=\"47.7\" y2=\"221.4\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"41.6\" y1=\"209.6\" x2=\"38.6\" y2=\"212.3\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"36.2\" y1=\"198.2\" x2=\"30.5\" y2=\"202.3\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"26.9\" y1=\"189.5\" x2=\"23.5\" y2=\"191.5\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"21.3\" y1=\"178.4\" x2=\"17.6\" y2=\"180.0\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"19.7\" y1=\"165.8\" x2=\"13.0\" y2=\"168.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"13.6\" y1=\"154.7\" x2=\"9.7\" y2=\"155.6\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"11.7\" y1=\"142.4\" x2=\"7.7\" y2=\"142.9\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"14.0\" y1=\"130.0\" x2=\"7.0\" y2=\"130.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"11.7\" y1=\"117.6\" x2=\"7.7\" y2=\"117.1\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"13.6\" y1=\"105.3\" x2=\"9.7\" y2=\"104.4\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"19.7\" y1=\"94.2\" x2=\"13.0\" y2=\"92.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"21.3\" y1=\"81.6\" x2=\"17.6\" y2=\"80.0\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"26.9\" y1=\"70.5\" x2=\"23.5\" y2=\"68.5\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"36.2\" y1=\"61.8\" x2=\"30.5\" y2=\"57.7\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"41.6\" y1=\"50.4\" x2=\"38.6\" y2=\"47.7\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"50.4\" y1=\"41.6\" x2=\"47.7\" y2=\"38.6\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"61.8\" y1=\"36.2\" x2=\"57.7\" y2=\"30.5\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"70.5\" y1=\"26.9\" x2=\"68.5\" y2=\"23.5\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"81.6\" y1=\"21.3\" x2=\"80.0\" y2=\"17.6\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"94.2\" y1=\"19.7\" x2=\"92.0\" y2=\"13.0\" stroke=\"#C87A19\" stroke-width=\"1.5\"/><line x1=\"105.3\" y1=\"13.6\" x2=\"104.4\" y2=\"9.7\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><line x1=\"117.6\" y1=\"11.7\" x2=\"117.1\" y2=\"7.7\" stroke=\"rgba(242,244,247,0.32)\" stroke-width=\"0.8\"/><path d=\"M 130 130 L 130.00 16.00 A 114 114 0 0 1 165.23 21.58 Z\" fill=\"#1D4268\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 165.23 21.58 A 114 114 0 0 1 197.01 37.77 Z\" fill=\"#0D7362\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 197.01 37.77 A 114 114 0 0 1 222.23 62.99 Z\" fill=\"#CFD7E0\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><circle cx=\"205.0\" cy=\"55.0\" r=\"3.5\" fill=\"#0D7362\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 222.23 62.99 A 114 114 0 0 1 238.42 94.77 Z\" fill=\"#C87A19\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 238.42 94.77 A 114 114 0 0 1 244.00 130.00 Z\" fill=\"#1D4268\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 244.00 130.00 A 114 114 0 0 1 238.42 165.23 Z\" fill=\"#0D7362\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 238.42 165.23 A 114 114 0 0 1 222.23 197.01 Z\" fill=\"#49749C\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 222.23 197.01 A 114 114 0 0 1 197.01 222.23 Z\" fill=\"#C87A19\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 197.01 222.23 A 114 114 0 0 1 165.23 238.42 Z\" fill=\"#1D4268\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 165.23 238.42 A 114 114 0 0 1 130.00 244.00 Z\" fill=\"#0D7362\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 130.00 244.00 A 114 114 0 0 1 94.77 238.42 Z\" fill=\"#49749C\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 94.77 238.42 A 114 114 0 0 1 62.99 222.23 Z\" fill=\"#C87A19\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 62.99 222.23 A 114 114 0 0 1 37.77 197.01 Z\" fill=\"#1D4268\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 37.77 197.01 A 114 114 0 0 1 21.58 165.23 Z\" fill=\"#0D7362\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 21.58 165.23 A 114 114 0 0 1 16.00 130.00 Z\" fill=\"#49749C\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 16.00 130.00 A 114 114 0 0 1 21.58 94.77 Z\" fill=\"#C87A19\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 21.58 94.77 A 114 114 0 0 1 37.77 62.99 Z\" fill=\"#1D4268\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 37.77 62.99 A 114 114 0 0 1 62.99 37.77 Z\" fill=\"#0D7362\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 62.99 37.77 A 114 114 0 0 1 94.77 21.58 Z\" fill=\"#49749C\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><path d=\"M 130 130 L 94.77 21.58 A 114 114 0 0 1 130.00 16.00 Z\" fill=\"#C87A19\" stroke=\"#F2F4F7\" stroke-width=\"1.2\"/><circle cx=\"130.0\" cy=\"16.0\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"165.2\" cy=\"21.6\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"197.0\" cy=\"37.8\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"222.2\" cy=\"63.0\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"238.4\" cy=\"94.8\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"244.0\" cy=\"130.0\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"238.4\" cy=\"165.2\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"222.2\" cy=\"197.0\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"197.0\" cy=\"222.2\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"165.2\" cy=\"238.4\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"130.0\" cy=\"244.0\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"94.8\" cy=\"238.4\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"63.0\" cy=\"222.2\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"37.8\" cy=\"197.0\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"21.6\" cy=\"165.2\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"16.0\" cy=\"130.0\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"21.6\" cy=\"94.8\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"37.8\" cy=\"63.0\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"63.0\" cy=\"37.8\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/><circle cx=\"94.8\" cy=\"21.6\" r=\"2.2\" fill=\"#F2F4F7\" stroke=\"#13293D\" stroke-width=\"1\"/></svg><button type=\"button\" class=\"ds-wheel-hub-btn\"><span class=\"ds-hub-main\">SPIN</span><span class=\"ds-hub-sub\">Turn 1/4</span></button></div></div>",
+      "css": ".ds-wheel-tray { font-family: var(--font-sans, 'Albert Sans', sans-serif); background-color: var(--bg-tray, #e7ecf2); border-radius: var(--radius-lg, 16px); padding: 22px; display: inline-grid; place-items: center; } .ds-wheel-stage { position: relative; width: 220px; height: 220px; display: grid; place-items: center; } .ds-pointer-svg { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 6; filter: drop-shadow(0 4px 6px rgba(19, 41, 61, 0.25)); } .ds-wheel-svg { width: 100%; height: 100%; display: block; } .ds-wheel-hub-btn { position: absolute; width: 72px; height: 72px; border-radius: 50%; background-color: var(--bg-surface, #ffffff); border: 6px solid var(--bg-shell, #13293d); color: var(--ink-primary, #13293d); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; box-shadow: 0 6px 18px rgba(19, 41, 61, 0.24); transition: transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 150ms ease, color 150ms ease; } .ds-wheel-hub-btn:hover { background-color: var(--accent-teal, #0d7362); color: #ffffff; } .ds-wheel-hub-btn:active { transform: scale(0.95); } .ds-wheel-hub-btn:focus-visible { outline: 2px solid var(--accent-teal, #0d7362); outline-offset: 3px; } .ds-hub-main { font-size: 0.875rem; font-weight: 800; letter-spacing: 0.04em; } .ds-hub-sub { font-size: 0.68rem; font-weight: 700; opacity: 0.78; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Shared Countdown Hero",
+      "kind": "card",
+      "refersTo": "clock-hero",
+      "description": "Fjord-navy timer hero displaying tabular across-the-room digits, ochre progress bar, and clock controls.",
+      "html": "<section class=\"ds-clock-hero\"><div class=\"ds-clock-row\"><div><div class=\"ds-clock-digits\">19:58</div><div class=\"ds-clock-status\">20-minute preparation active for all four roommates</div></div><div class=\"ds-clock-controls\"><button type=\"button\" class=\"ds-clock-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg><span>Resume Clock</span></button><button type=\"button\" class=\"ds-clock-secondary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg><span>Reset 20:00</span></button></div></div><div class=\"ds-progress-track\" aria-hidden=\"true\"><div class=\"ds-progress-fill\"></div></div></section>",
+      "css": ".ds-clock-hero { font-family: var(--font-sans, 'Albert Sans', sans-serif); background-color: var(--bg-shell, #13293d); color: var(--ink-on-shell, #f2f4f7); border-radius: var(--radius-lg, 16px); padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 680px; } .ds-clock-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; } .ds-clock-digits { font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; font-variant-numeric: tabular-nums; } .ds-clock-status { margin-top: 6px; font-size: 0.95rem; font-weight: 600; color: var(--ink-on-shell-muted, #b5c6d6); } .ds-clock-controls { display: flex; flex-wrap: wrap; gap: 10px; } .ds-clock-primary { font-family: inherit; display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border: none; border-radius: var(--radius-md, 12px); background-color: var(--accent-teal, #0d7362); color: #ffffff; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background-color 150ms ease, transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-clock-primary:hover { background-color: var(--accent-teal-hover, #095c4e); } .ds-clock-primary:active { transform: scale(0.97); } .ds-clock-primary:focus-visible { outline: 2px solid var(--accent-teal, #0d7362); outline-offset: 2px; } .ds-clock-secondary { font-family: inherit; display: inline-flex; align-items: center; gap: 8px; padding: 13px 18px; border: none; border-radius: var(--radius-md, 12px); background-color: rgba(255, 255, 255, 0.14); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-clock-secondary:hover { background-color: rgba(255, 255, 255, 0.22); } .ds-clock-secondary:active { transform: scale(0.97); } .ds-clock-secondary:focus-visible { outline: 2px solid var(--accent-teal, #0d7362); outline-offset: 2px; } .ds-progress-track { width: 100%; height: 10px; border-radius: var(--radius-pill, 999px); background-color: rgba(255, 255, 255, 0.16); overflow: hidden; } .ds-progress-fill { width: 100%; height: 100%; background-color: var(--accent-ochre-bright, #ebb052); transform: scaleX(0.32); transform-origin: left center; transition: transform 250ms linear; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Civic Acoustic Forum",
+    "overview": "SpeakCircle is built as a calm Helsinki study-room console for four roommates gathered around one shared laptop or television screen. Rather than dressing a speaking-practice timer in casino neon or generic white SaaS chrome, the system frames cool Scandinavian plaster workspaces inside a deep fjord-navy shell, anchoring every interaction around high-legibility prompts, whole-cell turn states, and a calibrated 20-slice dial.\n\nAcross all four phases\u2014Wheel Draw, Assignments, 20:00 Prep, and Stage Time\u2014depth comes from crisp tonal layering between cool plaster ground, recessed structural trays, pure paper cards, and dark fjord-navy focal instruments rather than drop-shadowed card walls or hairline borders. Self-hosted geometric sans typography in Albert Sans pairs with strict `tabular-nums` alignment so counts, timers, and speaker queues remain readable from across a living room without shifting widths.\n\nThe visual system explicitly refuses carnival spin-wheel clutter, sterile gray-bordered SaaS forms, decorative gradient text, kickers or eyebrow labels above headings, and offline scoring or evaluation UI.",
+    "keyCharacteristics": [
+      "Deep fjord-navy shell (`#13293d`) framing cool Scandinavian plaster (`#f2f4f7`) and recessed trays (`#e7ecf2`).",
+      "Whole-cell state flips (white resting card, fjord-navy active card, sage-tinted claimed card) instead of tiny colored borders or icons alone.",
+      "Precision 20-slice calibration wheel with 6-degree/18-degree radial rim ticks, four-hue Nordic wedge alternation, and quintic ease-out deceleration (`4300ms`).",
+      "Self-hosted `Albert Sans` across five weights (`400`\u2013`800`) with locked `tabular-nums` on every counter, turn index, and countdown readout.",
+      "Browser-level palette theming across text selection, input carets, custom scrollbars, and `:focus-visible` outlines."
+    ],
+    "rules": [
+      {
+        "name": "The Fjord Shell Contrast Rule",
+        "body": "Dark structural surfaces (`#13293d` and `#1c3a54`) always host Frost Mist (`#b5c6d6`) secondary text and Cool Plaster (`#f2f4f7`) primary text, while light surfaces (`#ffffff`, `#f2f4f7`, `#e7ecf2`) pair Deep Fjord Navy (`#13293d`) headings with Slate Harbor (`#3b5166`) supporting text; never use generic neutral gray on colored surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Whole-Cell State Rule",
+        "body": "Roommate turn cards and speaker queue tabs signal active and completed states by flipping the entire cell background\u2014to Deep Fjord Navy (`#13293d`) for active and Fjord Sage Tint (`#dfece7`) for claimed/done\u2014rather than relying on thin colored left borders or small status dots alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Claimed Preservation Rule",
+        "body": "Claimed topics stay physically on the 20-slice wheel in Muted Pewter (`#cfd7e0`) with Pewter Slate (`#495e73`) labels and a Baltic Teal (`#0d7362`) perimeter dot so all roommates can verify fairness and remaining odds at a glance.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Lock Rule",
+        "body": "Every countdown readout, turn ratio (`0 / 4 Spun`, `20 / 20 left`), slice index, and minute preset applies `.tabular-nums` (`font-variant-numeric: tabular-nums`) so live clock ticks and state updates never jitter horizontally.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight-Not-Chrome Rule",
+        "body": "Visual hierarchy relies on deliberate weight leaps (`800` headings against `400`\u2013`600` prompts) and restrained `-0.015em` to `-0.03em` tracking rather than eyebrow kickers, gradient fills, or monospace costume styling.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Surface Rule",
+        "body": "Resting cards, speaker tabs, and recessed trays never carry drop shadows or `1px` borders; spatial separation relies strictly on surface tone shifts between `#f2f4f7`, `#e7ecf2`, `#ffffff`, and `#13293d`.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Anchor-Only Shadow Rule",
+        "body": "Shadows appear exclusively on physically layered focal controls\u2014the slide-over drawer sheet, the raised wheel center hub, the 12 o'clock pointer arm, and the enabled bottom-corner Next button.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do enforce **The Whole-Cell State Rule** on turn lists and speaker tabs by shifting the entire container background (`#13293d` active, `#dfece7` claimed/done) rather than adding thin accent stripes.",
+      "Do preserve **The Tabular Lock Rule** (`.tabular-nums`) on every countdown clock, counter badge (`20 / 20 left`, `0 / 4 Spun`), and minute selector so live ticks stay rock-steady.",
+      "Do theme browser chrome (`::selection`, `caret-color`, `:focus-visible`, custom scrollbars) from the Baltic Teal (`#0d7362`) and Cool Plaster / Drafting Border (`#e7ecf2` / `#b6c4d3`) palette.",
+      "Do keep all 20 drawn topics visible on the calibration wheel after spins finish, dimming claimed wedges to Muted Pewter (`#cfd7e0`) with `#495e73` text and a Baltic Teal (`#0d7362`) marker dot.",
+      "Do degrade motion gracefully under `prefers-reduced-motion: reduce` (`fadeOnly` `180ms` panel reveals, `650ms` 1-turn wheel spin, `120ms` drawer/pointer transitions)."
+    ],
+    "donts": [
+      "Don't add `box-shadow` or `1px` gray borders to resting cards, toolbars, or reference grids; keep shadows strictly on `--shadow-float`, the wheel center hub, the pointer arm, and the enabled bottom-corner Next button.",
+      "Don't place kickers, eyebrow labels, or decorative section numbers above headings\u2014let extrabold `Albert Sans` headings carry their own weight.",
+      "Don't substitute emoji or Unicode glyphs for UI icons, and don't swap `Albert Sans` for unstyled system display fonts or monospace costume typography.",
+      "Don't introduce peer scoring forms, rubric sliders, user login chrome, or generic casino sparkle gradients that violate the offline study-room ritual.",
+      "Don't use flat gray ink (`#666`, `#888`) on dark fjord, amber, or teal surfaces; tint secondary copy from Frost Mist (`#b5c6d6`), Slate Harbor (`#3b5166`), or Deep Pine (`#085447`)."
+    ]
+  }
+}
