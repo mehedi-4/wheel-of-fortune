@@ -64,3 +64,18 @@ export function formatTime(totalSeconds: number): string {
   const secs = safe % 60;
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
+
+/**
+ * Removes the front participant ID after they complete a wheel spin.
+ */
+export function dequeueActiveSpinner(queue: number[]): number[] {
+  return queue.slice(1);
+}
+
+/**
+ * Places a participant ID at the back of the FIFO spin queue when clearing their topic to re-spin.
+ * Pending participants already ahead in the queue continue to spin first.
+ */
+export function requeueForRespin(queue: number[], participantId: number): number[] {
+  return queue.includes(participantId) ? queue : [...queue, participantId];
+}

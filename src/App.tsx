@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   Check,
   Pencil,
@@ -16,9 +17,10 @@ import type { Participant, SessionPhase, Topic } from './types';
 import { FortuneWheel } from './components/FortuneWheel';
 import { TopicsDrawer } from './components/TopicsDrawer';
 import { AssignmentsView } from './components/AssignmentsView';
-import { PREP_DURATION_SECONDS, PrepTimerView } from './components/PrepTimerView';
+import { DEFAULT_PREP_MINUTES, PrepTimerView } from './components/PrepTimerView';
 import { StageTimerView } from './components/StageTimerView';
 import { playPrepWarningChime, playTimerCompleteChime } from './utils/sound';
+import { dequeueActiveSpinner, formatTime, requeueForRespin } from './utils/wheelMath';
 
 const NAMES_STORAGE_KEY = 'speakcircle:participants:v2';
 const MAX_PARTICIPANTS = 8;
@@ -55,9 +57,13 @@ export default function App() {
   const [phase, setPhase] = useState<SessionPhase>('wheel');
   const [drawnTopics, setDrawnTopics] = useState<Topic[]>(() => drawRandomTopics(TOPICS, 20));
   const [participants, setParticipants] = useState<Participant[]>(() => createInitialParticipants());
+  const [spinQueue, setSpinQueue] = useState<number[]>(() =>
+    participants.map((p) => p.id)
+  );
   const nextIdRef = useRef<number>(
     participants.reduce((max, p) => Math.max(max, p.id), 0) + 1
   );
+  const nextSpinOrderRef = useRef<number>(1);
   const [editingIds, setEditingIds] = useState<Set<number>>(() => new Set());
   const [isSpinning, setIsSpinning] = useState<boolean>(false);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
@@ -65,11 +71,11 @@ export default function App() {
   const [lastResult, setLastResult] = useState<{ participantName: string; topic: Topic } | null>(null);
   const [confirmRedraw, setConfirmRedraw] = useState<boolean>(false);
 
-  // Persistent 20:00 Prep timer state
-  const [prepRemaining, setPrepRemaining] = useState<number>(PREP_DURATION_SECONDS);
+  // Persistent Prep timer state (defaults to 20 minutes; started manually)
+  const [prepMinutes, setPrepMinutes] = useState<number>(DEFAULT_PREP_MINUTES);
+  const [prepRemaining, setPrepRemaining] = useState<number>(DEFAULT_PREP_MINUTES * 60);
   const [prepRunning, setPrepRunning] = useState<boolean>(false);
-  const [prepStartedOnce, setPrepStartedOnce] = useState<boolean>(false);
-  const prepDeadlineRef = useRef<number>(Date.now() + PREP_DURATION_SECONDS * 1000);
+  const prepDeadlineRef = useRef<number>(Date.now() + DEFAULT_PREP_MINUTES * 60 * 1000);
   const prepWarnedRef = useRef<boolean>(false);
   const prepCompletedRef = useRef<boolean>(false);
 
@@ -86,7 +92,6 @@ export default function App() {
   const soundEnabledRef = useRef<boolean>(soundEnabled);
   soundEnabledRef.current = soundEnabled;
 
-  const autoAdvanceRef = useRef<number | null>(null);
   const redrawTimerRef = useRef<number | null>(null);
 
   const topicsById = useMemo(() => {
@@ -116,11 +121,14 @@ export default function App() {
   );
 
   const allDone = participants.length >= 1 && assignedCount === participants.length;
-  const activeTurnIndex = useMemo(
-    () => participants.findIndex((p) => p.topicId === null),
-    [participants]
+  const activeParticipantId = spinQueue[0] ?? null;
+  const activeParticipant = useMemo(
+    () =>
+      activeParticipantId !== null
+        ? participants.find((p) => p.id === activeParticipantId) ?? null
+        : null,
+    [participants, activeParticipantId]
   );
-  const activeParticipant = activeTurnIndex >= 0 ? participants[activeTurnIndex] : null;
 
   useEffect(() => {
     try {
@@ -133,7 +141,6 @@ export default function App() {
 
   useEffect(() => {
     return () => {
-      if (autoAdvanceRef.current !== null) window.clearTimeout(autoAdvanceRef.current);
       if (redrawTimerRef.current !== null) window.clearTimeout(redrawTimerRef.current);
     };
   }, []);
@@ -142,13 +149,14 @@ export default function App() {
   useEffect(() => {
     if (!prepRunning) return;
     prepDeadlineRef.current = Date.now() + prepRemaining * 1000;
+    const warningThreshold = Math.min(120, Math.floor(prepMinutes * 60 * 0.2));
 
     const tick = () => {
       const msLeft = Math.max(0, prepDeadlineRef.current - Date.now());
       const nextSeconds = Math.ceil(msLeft / 1000);
       setPrepRemaining(nextSeconds);
 
-      if (nextSeconds <= 120 && nextSeconds > 0 && !prepWarnedRef.current) {
+      if (nextSeconds <= warningThreshold && nextSeconds > 0 && !prepWarnedRef.current) {
         prepWarnedRef.current = true;
         if (soundEnabledRef.current) playPrepWarningChime();
       }
@@ -162,7 +170,7 @@ export default function App() {
     const interval = window.setInterval(tick, 200);
     return () => window.clearInterval(interval);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prepRunning]);
+  }, [prepRunning, prepMinutes]);
 
   // Stage countdown interval
   useEffect(() => {
@@ -190,19 +198,24 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stageRunning]);
 
-  const clearAutoAdvance = () => {
-    if (autoAdvanceRef.current !== null) {
-      window.clearTimeout(autoAdvanceRef.current);
-      autoAdvanceRef.current = null;
+  useEffect(() => {
+    const baseTitle = 'SpeakCircle — IELTS & Scholarship Speaking Wheel';
+    if (prepRunning) {
+      document.title = `${formatTime(prepRemaining)} · Prep — SpeakCircle`;
+    } else if (stageRunning) {
+      const safeIdx = Math.min(stageActiveIdx, Math.max(0, participants.length - 1));
+      const speakerName = participants[safeIdx]?.name || 'Stage';
+      document.title = `${formatTime(stageRemaining)} · ${speakerName} — SpeakCircle`;
+    } else {
+      document.title = baseTitle;
     }
-  };
+  }, [prepRunning, prepRemaining, stageRunning, stageRemaining, stageActiveIdx, participants]);
 
   const resetAllTimers = useCallback(() => {
     setPrepRunning(false);
-    setPrepStartedOnce(false);
     prepWarnedRef.current = false;
     prepCompletedRef.current = false;
-    setPrepRemaining(PREP_DURATION_SECONDS);
+    setPrepRemaining(prepMinutes * 60);
 
     setStageRunning(false);
     setStageActiveIdx(0);
@@ -210,7 +223,7 @@ export default function App() {
     stageWarnedRef.current = false;
     stageCompletedRef.current = false;
     setStageRemaining(stageMinutes * 60);
-  }, [stageMinutes]);
+  }, [prepMinutes, stageMinutes]);
 
   const handleNameChange = (id: number, value: string) => {
     setParticipants((prev) =>
@@ -237,13 +250,13 @@ export default function App() {
 
   const handleAddParticipant = () => {
     if (isSpinning || participants.length >= MAX_PARTICIPANTS) return;
-    clearAutoAdvance();
     const id = nextIdRef.current++;
     const nextNumber = participants.length + 1;
     setParticipants((prev) => [
       ...prev,
       { id, name: `Participant ${nextNumber}`, topicId: null, spinOrder: null }
     ]);
+    setSpinQueue((prev) => [...prev, id]);
     setEditingIds((prev) => {
       const next = new Set(prev);
       next.add(id);
@@ -253,14 +266,8 @@ export default function App() {
 
   const handleRemoveParticipant = (id: number) => {
     if (isSpinning || participants.length <= 1) return;
-    clearAutoAdvance();
-    setParticipants((prev) => {
-      const filtered = prev.filter((p) => p.id !== id);
-      return filtered.map((p, idx) => ({
-        ...p,
-        spinOrder: p.topicId !== null ? idx + 1 : null
-      }));
-    });
+    setParticipants((prev) => prev.filter((p) => p.id !== id));
+    setSpinQueue((prev) => prev.filter((qId) => qId !== id));
     setEditingIds((prev) => {
       const next = new Set(prev);
       next.delete(id);
@@ -269,8 +276,24 @@ export default function App() {
     setLastResult(null);
   };
 
+  const handleRespinParticipant = (id: number) => {
+    if (isSpinning) return;
+    const clearedParticipant = participants.find((p) => p.id === id);
+    if (!clearedParticipant || clearedParticipant.topicId === null) return;
+
+    setParticipants((prev) =>
+      prev.map((p) =>
+        p.id === id ? { ...p, topicId: null, spinOrder: null } : p
+      )
+    );
+    setSpinQueue((prev) => requeueForRespin(prev, id));
+    setLastResult((prev) =>
+      prev && prev.topic.id === clearedParticipant.topicId ? null : prev
+    );
+    resetAllTimers();
+  };
+
   const handleSpinStart = useCallback(() => {
-    clearAutoAdvance();
     setConfirmRedraw(false);
     setEditingIds(new Set());
     setIsSpinning(true);
@@ -282,48 +305,48 @@ export default function App() {
     );
   }, []);
 
-  const handleSpinComplete = useCallback((topic: Topic) => {
-    setIsSpinning(false);
-    setParticipants((prev) => {
-      const idx = prev.findIndex((p) => p.topicId === null);
-      if (idx === -1) return prev;
+  const handleSpinComplete = useCallback(
+    (topic: Topic) => {
+      setIsSpinning(false);
+      const targetId = spinQueue[0];
+      if (targetId === undefined) return;
 
-      const targetName = prev[idx].name.trim() || `Participant ${idx + 1}`;
-      setLastResult({ participantName: targetName, topic });
+      const orderNum = nextSpinOrderRef.current++;
+      setSpinQueue((prev) => dequeueActiveSpinner(prev));
 
-      const updated = prev.map((p, i) =>
-        i === idx
-          ? { ...p, name: targetName, topicId: topic.id, spinOrder: idx + 1 }
-          : p
-      );
+      setParticipants((prev) => {
+        const idx = prev.findIndex((p) => p.id === targetId);
+        if (idx === -1) return prev;
 
-      const completedAll = updated.every((p) => p.topicId !== null);
-      if (completedAll) {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        autoAdvanceRef.current = window.setTimeout(
-          () => setPhase('assignments'),
-          reduceMotion ? 500 : 1400
+        const targetName = prev[idx].name.trim() || `Participant ${idx + 1}`;
+        setLastResult({ participantName: targetName, topic });
+
+        return prev.map((p) =>
+          p.id === targetId
+            ? { ...p, name: targetName, topicId: topic.id, spinOrder: orderNum }
+            : p
         );
-      }
-
-      return updated;
-    });
-  }, []);
+      });
+    },
+    [spinQueue]
+  );
 
   const startFreshRound = useCallback(() => {
-    clearAutoAdvance();
     setConfirmRedraw(false);
     setIsSpinning(false);
     setLastResult(null);
+    nextSpinOrderRef.current = 1;
     setDrawnTopics(drawRandomTopics(TOPICS, 20));
-    setParticipants((prev) =>
-      prev.map((p, idx) => ({
+    setParticipants((prev) => {
+      const reset = prev.map((p, idx) => ({
         id: p.id,
         name: p.name.trim() || `Participant ${idx + 1}`,
         topicId: null,
         spinOrder: null
-      }))
-    );
+      }));
+      setSpinQueue(reset.map((p) => p.id));
+      return reset;
+    });
     setEditingIds(new Set());
     resetAllTimers();
     setPhase('wheel');
@@ -331,11 +354,13 @@ export default function App() {
 
   const resetCurrentSpinsOnly = () => {
     if (isSpinning) return;
-    clearAutoAdvance();
     setLastResult(null);
-    setParticipants((prev) =>
-      prev.map((p) => ({ ...p, topicId: null, spinOrder: null }))
-    );
+    nextSpinOrderRef.current = 1;
+    setParticipants((prev) => {
+      const reset = prev.map((p) => ({ ...p, topicId: null, spinOrder: null }));
+      setSpinQueue(reset.map((p) => p.id));
+      return reset;
+    });
     resetAllTimers();
     setPhase('wheel');
   };
@@ -353,22 +378,24 @@ export default function App() {
 
   const navigatePhase = (nextPhase: SessionPhase) => {
     if (isSpinning) return;
-    clearAutoAdvance();
     if (nextPhase !== 'wheel' && !allDone) return;
-
-    if (nextPhase === 'prep' && !prepStartedOnce) {
-      setPrepStartedOnce(true);
-      setPrepRunning(true);
-    }
     setPhase(nextPhase);
   };
 
   const handleResetPrep = () => {
+    setPrepRunning(false);
     prepWarnedRef.current = false;
     prepCompletedRef.current = false;
-    setPrepRemaining(PREP_DURATION_SECONDS);
-    setPrepStartedOnce(true);
-    setPrepRunning(true);
+    setPrepRemaining(prepMinutes * 60);
+  };
+
+  const handleChangePrepMinutes = (nextMin: number) => {
+    const clamped = Math.min(60, Math.max(1, nextMin));
+    setPrepMinutes(clamped);
+    setPrepRunning(false);
+    prepWarnedRef.current = false;
+    prepCompletedRef.current = false;
+    setPrepRemaining(clamped * 60);
   };
 
   const handleChangeStageMinutes = (nextMin: number) => {
@@ -426,48 +453,53 @@ export default function App() {
     }
   };
 
-  const getBottomAction = () => {
+  const getBottomBar = () => {
     if (phase === 'wheel') {
       const remainingSpins = participants.length - assignedCount;
       return {
+        prevLabel: null,
+        onPrev: null,
         note: allDone
           ? participants.length === 1
-            ? 'Participant has a topic. Proceed to start the 20-minute prep timer.'
-            : `All ${participants.length} participants have their topics. Proceed to start the shared 20-minute prep timer.`
+            ? 'Participant has a topic. Click View Assignment to review.'
+            : `All ${participants.length} participants have their topics. Click View Assignment to review.`
           : `${remainingSpins} spin${remainingSpins === 1 ? '' : 's'} remaining from the 20 selected topics.`,
-        label: 'Next: Start 20:00 Prep',
-        disabled: !allDone || isSpinning,
-        onClick: () => navigatePhase('prep')
+        nextLabel: 'View Assignment',
+        nextDisabled: !allDone || isSpinning,
+        onNext: () => navigatePhase('assignments')
       };
     }
     if (phase === 'assignments') {
       return {
-        note:
-          participants.length === 1
-            ? 'Ready? Clicking Next begins the 20:00 preparation clock.'
-            : `Everyone ready? Clicking Next begins the 20:00 preparation clock for all ${participants.length} participants.`,
-        label: 'Next: Start 20:00 Prep',
-        disabled: false,
-        onClick: () => navigatePhase('prep')
+        prevLabel: 'Previous',
+        onPrev: () => navigatePhase('wheel'),
+        note: 'Review your assignments, then click Next to choose preparation time and start the clock.',
+        nextLabel: 'Next: Prep Time',
+        nextDisabled: false,
+        onNext: () => navigatePhase('prep')
       };
     }
     if (phase === 'prep') {
       return {
+        prevLabel: 'Previous',
+        onPrev: () => navigatePhase('assignments'),
         note: 'When preparation wraps up, click Next to choose stage minutes and time each speaker.',
-        label: 'Next: Stage Time',
-        disabled: false,
-        onClick: () => navigatePhase('stage')
+        nextLabel: 'Next: Stage Time',
+        nextDisabled: false,
+        onNext: () => navigatePhase('stage')
       };
     }
     return {
+      prevLabel: 'Previous',
+      onPrev: () => navigatePhase('prep'),
       note: 'After presentations finish, discuss and evaluate each other directly offline.',
-      label: 'Start Fresh Round',
-      disabled: false,
-      onClick: startFreshRound
+      nextLabel: 'Start Fresh Round',
+      nextDisabled: false,
+      onNext: startFreshRound
     };
   };
 
-  const bottomAction = getBottomAction();
+  const bottomBar = getBottomBar();
 
   return (
     <div className="app-shell">
@@ -510,7 +542,7 @@ export default function App() {
             onClick={() => navigatePhase('prep')}
             disabled={!allDone || isSpinning}
           >
-            20:00 Prep
+            {prepMinutes}:00 Prep
           </button>
           <button
             type="button"
@@ -563,7 +595,6 @@ export default function App() {
               onSpinStart={handleSpinStart}
               onSpinComplete={handleSpinComplete}
               onOpenTopicsDrawer={() => setDrawerOpen(true)}
-              onGoToAssignments={() => navigatePhase('assignments')}
             />
 
             <section className="roster-panel" aria-label="Participants">
@@ -582,7 +613,8 @@ export default function App() {
               <div className="roster-list">
                 {participants.map((participant, idx) => {
                   const topic = participant.topicId ? topicsById.get(participant.topicId) : null;
-                  const isActive = !allDone && idx === activeTurnIndex;
+                  const queuePos = spinQueue.indexOf(participant.id);
+                  const isActive = !allDone && queuePos === 0;
                   const isClaimed = topic !== null && topic !== undefined;
                   const isEditing = editingIds.has(participant.id);
 
@@ -592,7 +624,7 @@ export default function App() {
                       className={`participant-card${isActive ? ' is-active' : ''}${isClaimed ? ' is-claimed' : ''}`}
                     >
                       <div className="participant-badge tabular-nums">
-                        {isClaimed ? <Check size={20} strokeWidth={2.5} /> : idx + 1}
+                        {isClaimed ? <Check size={17} strokeWidth={2.5} /> : idx + 1}
                       </div>
 
                       <div className="participant-body">
@@ -638,17 +670,15 @@ export default function App() {
                         </div>
 
                         {topic ? (
-                          <p className="participant-topic-line">
-                            <span className="participant-topic-title">
-                              {topic.wheelLabel} · {topic.category}
-                            </span>
-                            {topic.prompt}
+                          <p className="participant-topic-line is-assigned-topic" title={topic.wheelLabel}>
+                            <strong className="participant-topic-name">{topic.wheelLabel}</strong>
+                            <span className="participant-topic-cat"> · {topic.category}</span>
                           </p>
                         ) : (
                           <p className="participant-topic-line">
                             {isActive
                               ? 'Your turn on the wheel — click Spin'
-                              : `Queued for spin ${idx + 1}`}
+                              : `Queued #${queuePos + 1} in spin order`}
                           </p>
                         )}
                       </div>
@@ -663,6 +693,17 @@ export default function App() {
                                 : 'Up Next'
                               : 'Waiting'}
                         </span>
+                        {isClaimed && !isSpinning && (
+                          <button
+                            type="button"
+                            className="respin-icon-trigger"
+                            onClick={() => handleRespinParticipant(participant.id)}
+                            aria-label={`Re-spin topic for ${participant.name}`}
+                            title={`Clear topic and re-spin for ${participant.name}`}
+                          >
+                            <RotateCcw size={14} />
+                          </button>
+                        )}
                         {participants.length > 1 && !isSpinning && (
                           <button
                             type="button"
@@ -671,7 +712,7 @@ export default function App() {
                             aria-label={`Remove ${participant.name}`}
                             title={`Remove ${participant.name}`}
                           >
-                            <X size={15} />
+                            <X size={14} />
                           </button>
                         )}
                       </div>
@@ -731,8 +772,10 @@ export default function App() {
           <PrepTimerView
             participants={participants}
             topicsById={topicsById}
+            prepMinutes={prepMinutes}
             remainingSeconds={prepRemaining}
             isRunning={prepRunning}
+            onChangePrepMinutes={handleChangePrepMinutes}
             onToggleRun={() => {
               if (prepRemaining > 0) setPrepRunning((prev) => !prev);
             }}
@@ -760,14 +803,26 @@ export default function App() {
       </main>
 
       <footer className="bottom-bar">
-        <span className="bottom-note">{bottomAction.note}</span>
+        <div className="bottom-bar-left">
+          {bottomBar.prevLabel && bottomBar.onPrev && (
+            <button
+              type="button"
+              className="prev-corner-btn"
+              onClick={bottomBar.onPrev}
+            >
+              <ArrowLeft size={17} />
+              {bottomBar.prevLabel}
+            </button>
+          )}
+          <span className="bottom-note">{bottomBar.note}</span>
+        </div>
         <button
           type="button"
           className="next-corner-btn"
-          onClick={bottomAction.onClick}
-          disabled={bottomAction.disabled}
+          onClick={bottomBar.onNext}
+          disabled={bottomBar.nextDisabled}
         >
-          {bottomAction.label}
+          {bottomBar.nextLabel}
           {phase === 'stage' ? <RefreshCw size={18} /> : <ArrowRight size={18} />}
         </button>
       </footer>

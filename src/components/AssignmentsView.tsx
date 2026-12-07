@@ -16,8 +16,8 @@ export function AssignmentsView({ participants, topicsById }: AssignmentsViewPro
           </h1>
           <p className="section-sub">
             {count === 1
-              ? 'Your topic was drawn from the 20 wheel prompts. Review it below, then press Next in the bottom corner to start the 20-minute prep clock.'
-              : `All ${count} participants received unique topics from the 20 drawn prompts. Review your questions, then press Next in the bottom corner to start the 20-minute prep clock.`}
+              ? 'Your topic was drawn from the 20 wheel prompts. Review it below, then press Next in the bottom corner to set your preparation time.'
+              : `All ${count} participants received unique topics from the 20 drawn prompts. Review your questions, then press Next in the bottom corner to set your preparation time.`}
           </p>
         </div>
         <span className="pool-pill tabular-nums">

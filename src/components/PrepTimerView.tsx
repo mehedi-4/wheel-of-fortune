@@ -1,14 +1,17 @@
-import { Pause, Play, RotateCcw } from 'lucide-react';
+import { Minus, Pause, Play, Plus, RotateCcw } from 'lucide-react';
 import type { Participant, Topic } from '../types';
 import { formatTime } from '../utils/wheelMath';
 
-export const PREP_DURATION_SECONDS = 20 * 60;
+export const DEFAULT_PREP_MINUTES = 20;
+const PREP_PRESET_MINUTES = [10, 15, 20, 25, 30];
 
 interface PrepTimerViewProps {
   participants: Participant[];
   topicsById: Map<number, Topic>;
+  prepMinutes: number;
   remainingSeconds: number;
   isRunning: boolean;
+  onChangePrepMinutes: (minutes: number) => void;
   onToggleRun: () => void;
   onReset: () => void;
 }
@@ -16,18 +19,67 @@ interface PrepTimerViewProps {
 export function PrepTimerView({
   participants,
   topicsById,
+  prepMinutes,
   remainingSeconds,
   isRunning,
+  onChangePrepMinutes,
   onToggleRun,
   onReset
 }: PrepTimerViewProps) {
-  const progressRatio = 1 - remainingSeconds / PREP_DURATION_SECONDS;
-  const isWarning = remainingSeconds > 0 && remainingSeconds <= 120;
+  const totalSeconds = prepMinutes * 60;
+  const progressRatio = totalSeconds > 0 ? 1 - remainingSeconds / totalSeconds : 0;
+  const warningThreshold = Math.min(120, Math.floor(totalSeconds * 0.2));
+  const isWarning = remainingSeconds > 0 && remainingSeconds <= warningThreshold;
   const isFinished = remainingSeconds === 0;
   const count = participants.length;
 
   return (
-    <section className="prep-layout phase-enter" aria-label="20-Minute Preparation Timer">
+    <section className="prep-layout phase-enter" aria-label="Preparation Timer">
+      <div className="duration-toolbar">
+        <div>
+          <h1 className="section-heading">Preparation Time</h1>
+          <p className="section-sub">
+            Select preparation duration in minutes — explain simply, as if teaching someone younger
+          </p>
+        </div>
+
+        <div className="duration-presets" role="group" aria-label="Select preparation duration in minutes">
+          <span className="duration-label">Quick set:</span>
+          {PREP_PRESET_MINUTES.map((min) => (
+            <button
+              key={min}
+              type="button"
+              className="preset-btn tabular-nums"
+              onClick={() => onChangePrepMinutes(min)}
+            >
+              {min}m
+            </button>
+          ))}
+
+          <div className="stepper-group" aria-label="Active preparation duration in minutes">
+            <button
+              type="button"
+              className="stepper-btn"
+              onClick={() => onChangePrepMinutes(prepMinutes - 1)}
+              disabled={prepMinutes <= 1}
+              aria-label="Decrease preparation minutes"
+            >
+              <Minus size={16} />
+            </button>
+            <span className="stepper-value tabular-nums">{prepMinutes} min</span>
+            <button
+              type="button"
+              className="stepper-btn"
+              onClick={() => onChangePrepMinutes(prepMinutes + 1)}
+              disabled={prepMinutes >= 60}
+              aria-label="Increase preparation minutes"
+            >
+              <Plus size={16} />
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div
         className={`clock-hero${isWarning ? ' is-warning' : ''}${isFinished ? ' is-finished' : ''}`}
       >
@@ -40,10 +92,10 @@ export function PrepTimerView({
               {isFinished
                 ? 'Preparation time complete — press Next in the bottom corner for stage speeches'
                 : isWarning
-                  ? 'Final two minutes — wrap up your speaking outline'
+                  ? 'Final stretch — wrap up your speaking outline'
                   : isRunning
-                    ? `20-minute preparation active${count > 1 ? ` for all ${count} participants` : ''} — practice explaining simply, as if teaching someone younger`
-                    : 'Preparation timer paused'}
+                    ? `${prepMinutes}-minute preparation active${count > 1 ? ` for all ${count} participants` : ''}`
+                    : `Preparation timer ready (${prepMinutes} min)`}
             </div>
           </div>
 
@@ -55,11 +107,15 @@ export function PrepTimerView({
               disabled={isFinished}
             >
               {isRunning ? <Pause size={18} /> : <Play size={18} />}
-              {isRunning ? 'Pause Clock' : 'Resume Clock'}
+              {isRunning
+                ? 'Pause Clock'
+                : remainingSeconds === totalSeconds
+                  ? 'Start Clock'
+                  : 'Resume Clock'}
             </button>
             <button type="button" className="clock-secondary-btn" onClick={onReset}>
               <RotateCcw size={18} />
-              Reset 20:00
+              Reset {prepMinutes}:00
             </button>
           </div>
         </div>

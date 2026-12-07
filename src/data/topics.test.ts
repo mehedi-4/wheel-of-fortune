@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { TOPICS, drawRandomTopics } from './topics';
 import {
   computeSpinTargetRotation,
+  dequeueActiveSpinner,
+  formatTime,
   getSliceIndexAtPointer,
   pickRandomUnclaimedSlice,
-  formatTime
+  requeueForRespin
 } from '../utils/wheelMath';
 
 describe('275-topic speaking bank', () => {
@@ -74,5 +76,26 @@ describe('wheel spin alignment and unique claiming math', () => {
     expect(formatTime(1200)).toBe('20:00');
     expect(formatTime(65)).toBe('01:05');
     expect(formatTime(0)).toBe('00:00');
+  });
+
+  it('queues respin participants behind already-pending participants (1,2,3 -> respin 1 -> 4 then 1)', () => {
+    let queue = [1, 2, 3, 4];
+    expect(queue[0]).toBe(1);
+    queue = dequeueActiveSpinner(queue);
+    expect(queue[0]).toBe(2);
+    queue = dequeueActiveSpinner(queue);
+    expect(queue[0]).toBe(3);
+    queue = dequeueActiveSpinner(queue);
+    expect(queue).toEqual([4]);
+
+    // Respin participant 1 after 1, 2, 3 spun: 4 goes first, then 1
+    queue = requeueForRespin(queue, 1);
+    expect(queue).toEqual([4, 1]);
+    expect(queue[0]).toBe(4);
+    queue = dequeueActiveSpinner(queue);
+    expect(queue).toEqual([1]);
+    expect(queue[0]).toBe(1);
+    queue = dequeueActiveSpinner(queue);
+    expect(queue).toEqual([]);
   });
 });

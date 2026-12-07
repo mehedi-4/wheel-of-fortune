@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ListFilter, RotateCw } from 'lucide-react';
+import { ListFilter, RotateCw } from 'lucide-react';
 import type { Participant, Topic } from '../types';
 import {
   computeSpinTargetRotation,
@@ -21,7 +21,6 @@ interface FortuneWheelProps {
   onSpinStart: () => void;
   onSpinComplete: (topic: Topic) => void;
   onOpenTopicsDrawer: () => void;
-  onGoToAssignments: () => void;
 }
 
 const SLICE_COUNT = 20;
@@ -63,8 +62,7 @@ export function FortuneWheel({
   lastResult,
   onSpinStart,
   onSpinComplete,
-  onOpenTopicsDrawer,
-  onGoToAssignments
+  onOpenTopicsDrawer
 }: FortuneWheelProps) {
   const rotatorRef = useRef<HTMLDivElement | null>(null);
   const rotationRef = useRef<number>(0);
@@ -326,9 +324,8 @@ export function FortuneWheel({
               <div className="reveal-meta-row">
                 <span className="winner-badge">{lastResult.participantName}</span>
                 <span className="category-badge">{lastResult.topic.category}</span>
-                <strong style={{ fontSize: '0.9rem' }}>{lastResult.topic.wheelLabel}</strong>
               </div>
-              <p className="reveal-prompt-text">{lastResult.topic.prompt}</p>
+              <p className="reveal-selected-topic">{lastResult.topic.wheelLabel}</p>
             </>
           ) : (
             <>
@@ -345,12 +342,7 @@ export function FortuneWheel({
           )}
         </div>
 
-        {allDone ? (
-          <button type="button" className="spin-cta-btn" onClick={onGoToAssignments}>
-            {totalParticipants === 1 ? 'View Assignment' : 'View Assignments'}
-            <ArrowRight size={18} />
-          </button>
-        ) : (
+        {!allDone && (
           <button
             type="button"
             className="spin-cta-btn"
